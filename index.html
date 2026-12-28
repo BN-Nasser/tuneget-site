@@ -68,6 +68,58 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 @media(max-width:820px){.split,.gallery{grid-template-columns:1fr}.nav nav{display:none}.hero{padding-top:46px}section{padding-top:48px}}
 </style>
 <script defer src="https://bn-space.vercel.app/c.js" data-site="tuneget"></script>
+<style>
+/* tg-anim-v1 */
+html{scroll-padding-top:84px}
+.tg-flow{padding-top:56px}
+.tg-panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px 18px 14px;overflow:hidden}
+.tg-diagram{display:block;width:100%;height:auto}
+.tg-diagram-tall{display:none;max-width:360px;margin:0 auto}
+.tg-svg-label{fill:var(--tx);font-size:16px;font-weight:700}
+.tg-svg-hub{fill:var(--acc2);font-size:24px;font-weight:800}
+.tg-svg-sub{fill:var(--mut);font-size:13px;font-weight:600}
+.tg-dot{stroke:var(--bg);stroke-width:2}
+.tg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.tg-stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px 14px;text-align:center}
+.tg-num{display:block;font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--acc2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tg-stat-label{color:var(--mut);font-size:13.5px;font-weight:650}
+.tg-dl{margin-top:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.tg-dl-head{display:flex;justify-content:space-between;gap:14px;font-weight:750}
+.tg-dl-pct{color:var(--acc2);font-variant-numeric:tabular-nums}
+.tg-dl-bar{height:10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:14px 0 10px}
+.tg-dl-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.tg-dl-meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:13.5px;font-weight:650;font-variant-numeric:tabular-nums}
+/* moving marquee (JS wraps content into .tg-marquee-track) */
+.marquee.tg-marquee-live{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tg-marquee-track{display:inline-flex;gap:0;animation:tgMarquee 26s linear infinite;will-change:transform}
+.tg-marquee-track>span{padding-right:14px}
+.marquee.tg-marquee-live:hover .tg-marquee-track{animation-play-state:paused}
+@keyframes tgMarquee{to{transform:translateX(-50%)}}
+/* scroll reveal (only hidden once JS adds .tg-js) */
+.tg-js .tg-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.tg-js .tg-reveal.tg-in{opacity:1;transform:none}
+/* card spotlight */
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(232,163,61,.14),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+@media(hover:hover){.card:hover::before{opacity:1}}
+/* hero float + tilt */
+.hero .shot{animation:tgFloat 7s ease-in-out infinite;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@keyframes tgFloat{0%,100%{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0)}50%{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-9px)}}
+@media(max-width:700px){
+  .tg-diagram-wide{display:none}
+  .tg-diagram-tall{display:block}
+  .tg-stats{grid-template-columns:repeat(2,1fr)}
+  .tg-panel{padding:18px 8px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tg-dots{display:none}
+  .tg-marquee-track{animation:none}
+  .hero .shot{animation:none;transform:none}
+  .tg-js .tg-reveal{opacity:1;transform:none;transition:none}
+  .card::before{display:none}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -98,6 +150,42 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
     </figure>
     <figcaption>The real Tuneget+ 1.7.10 app — one playlist expanded with per-video progress, the next folded away.</figcaption>
   </div>
+
+<!-- tg-anim-v1: premium animation layer -->
+  <section id="tg-flow" class="tg-flow">
+    <p class="kicker">How it flows</p>
+    <h2>Paste a link. Watch it land.</h2>
+    <p class="sub">Links go in one side; finished files come out the other — previewed, quality-picked and filed into tidy folders.</p>
+    <div class="tg-panel tg-reveal">
+      <svg class="tg-diagram tg-diagram-wide" viewBox="0 0 920 300" role="img" aria-label="Diagram: YouTube, Spotify and playlist links flow into Tuneget+, and come out as MP4 video, MP3 audio and tidy folders">
+<path id="tg-in-0" d="M150 60 C 265 60, 285 150, 368 150" fill="none" stroke="#ff5147" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-in-1" d="M150 150 C 265 150, 285 150, 368 150" fill="none" stroke="#1db954" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-in-2" d="M150 240 C 265 240, 285 150, 368 150" fill="none" stroke="#e8a33d" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-out-0" d="M552 150 C 635 150, 655 60, 770 60" fill="none" stroke="#f5bc63" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-out-1" d="M552 150 C 635 150, 655 150, 770 150" fill="none" stroke="#1db954" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-out-2" d="M552 150 C 635 150, 655 240, 770 240" fill="none" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<g class="tg-dots"><circle class="tg-dot" r="5" fill="#ff5147"><animateMotion dur="3.2s" begin="-0.0s" repeatCount="indefinite"><mpath href="#tg-in-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#ff5147"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite"><mpath href="#tg-in-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.8s" begin="-0.35s" repeatCount="indefinite"><mpath href="#tg-in-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.8s" begin="-2.25s" repeatCount="indefinite"><mpath href="#tg-in-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#e8a33d"><animateMotion dur="3.5s" begin="-0.7s" repeatCount="indefinite"><mpath href="#tg-in-2"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#e8a33d"><animateMotion dur="3.5s" begin="-2.45s" repeatCount="indefinite"><mpath href="#tg-in-2"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#f5bc63"><animateMotion dur="2.9s" begin="-1.05s" repeatCount="indefinite"><mpath href="#tg-out-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#f5bc63"><animateMotion dur="2.9s" begin="-2.5s" repeatCount="indefinite"><mpath href="#tg-out-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.4s" begin="-1.4s" repeatCount="indefinite"><mpath href="#tg-out-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.4s" begin="-3.1s" repeatCount="indefinite"><mpath href="#tg-out-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#c9ced6"><animateMotion dur="3.0s" begin="-1.75s" repeatCount="indefinite"><mpath href="#tg-out-2"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#c9ced6"><animateMotion dur="3.0s" begin="-3.25s" repeatCount="indefinite"><mpath href="#tg-out-2"/></animateMotion></circle></g>
+<circle cx="150" cy="60" r="8" fill="var(--bg)" stroke="#ff5147" stroke-width="3.5"/><text class="tg-svg-label" x="132" y="65" text-anchor="end">YouTube</text><circle cx="150" cy="150" r="8" fill="var(--bg)" stroke="#1db954" stroke-width="3.5"/><text class="tg-svg-label" x="132" y="155" text-anchor="end">Spotify</text><circle cx="150" cy="240" r="8" fill="var(--bg)" stroke="#e8a33d" stroke-width="3.5"/><text class="tg-svg-label" x="132" y="245" text-anchor="end">Playlists</text><circle cx="770" cy="60" r="8" fill="var(--bg)" stroke="#f5bc63" stroke-width="3.5"/><text class="tg-svg-label" x="788" y="65">MP4 video</text><circle cx="770" cy="150" r="8" fill="var(--bg)" stroke="#1db954" stroke-width="3.5"/><text class="tg-svg-label" x="788" y="155">MP3 audio</text><circle cx="770" cy="240" r="8" fill="var(--bg)" stroke="#c9ced6" stroke-width="3.5"/><text class="tg-svg-label" x="788" y="245">Tidy folders</text>
+<rect x="368" y="104" width="184" height="92" rx="20" fill="var(--panel2)" stroke="var(--acc)" stroke-width="2"/>
+<text class="tg-svg-hub" x="460" y="146" text-anchor="middle">Tuneget+</text>
+<text class="tg-svg-sub" x="460" y="170" text-anchor="middle">preview · quality · queue</text>
+</svg>
+      <svg class="tg-diagram tg-diagram-tall" viewBox="0 0 360 540" role="img" aria-label="Diagram: YouTube, Spotify and playlist links flow into Tuneget+, and come out as MP4, MP3 and folders">
+<path id="tg-min-0" d="M60 58 C 60 150, 180 160, 180 223" fill="none" stroke="#ff5147" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-min-1" d="M180 58 C 180 150, 180 160, 180 223" fill="none" stroke="#1db954" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-min-2" d="M300 58 C 300 150, 180 160, 180 223" fill="none" stroke="#e8a33d" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-mout-0" d="M180 317 C 180 380, 60 390, 60 482" fill="none" stroke="#f5bc63" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-mout-1" d="M180 317 C 180 380, 180 390, 180 482" fill="none" stroke="#1db954" stroke-width="3" stroke-linecap="round" opacity=".55"/><path id="tg-mout-2" d="M180 317 C 180 380, 300 390, 300 482" fill="none" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<g class="tg-dots"><circle class="tg-dot" r="5" fill="#ff5147"><animateMotion dur="3.2s" begin="-0.0s" repeatCount="indefinite"><mpath href="#tg-min-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#ff5147"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite"><mpath href="#tg-min-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.8s" begin="-0.35s" repeatCount="indefinite"><mpath href="#tg-min-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.8s" begin="-2.25s" repeatCount="indefinite"><mpath href="#tg-min-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#e8a33d"><animateMotion dur="3.5s" begin="-0.7s" repeatCount="indefinite"><mpath href="#tg-min-2"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#e8a33d"><animateMotion dur="3.5s" begin="-2.45s" repeatCount="indefinite"><mpath href="#tg-min-2"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#f5bc63"><animateMotion dur="2.9s" begin="-1.05s" repeatCount="indefinite"><mpath href="#tg-mout-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#f5bc63"><animateMotion dur="2.9s" begin="-2.5s" repeatCount="indefinite"><mpath href="#tg-mout-0"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.4s" begin="-1.4s" repeatCount="indefinite"><mpath href="#tg-mout-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#1db954"><animateMotion dur="3.4s" begin="-3.1s" repeatCount="indefinite"><mpath href="#tg-mout-1"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#c9ced6"><animateMotion dur="3.0s" begin="-1.75s" repeatCount="indefinite"><mpath href="#tg-mout-2"/></animateMotion></circle><circle class="tg-dot" r="5" fill="#c9ced6"><animateMotion dur="3.0s" begin="-3.25s" repeatCount="indefinite"><mpath href="#tg-mout-2"/></animateMotion></circle></g>
+<circle cx="60" cy="58" r="8" fill="var(--bg)" stroke="#ff5147" stroke-width="3.5"/><text class="tg-svg-label" x="60" y="36" text-anchor="middle">YouTube</text><circle cx="180" cy="58" r="8" fill="var(--bg)" stroke="#1db954" stroke-width="3.5"/><text class="tg-svg-label" x="180" y="36" text-anchor="middle">Spotify</text><circle cx="300" cy="58" r="8" fill="var(--bg)" stroke="#e8a33d" stroke-width="3.5"/><text class="tg-svg-label" x="300" y="36" text-anchor="middle">Playlists</text><circle cx="60" cy="482" r="8" fill="var(--bg)" stroke="#f5bc63" stroke-width="3.5"/><text class="tg-svg-label" x="60" y="512" text-anchor="middle">MP4</text><circle cx="180" cy="482" r="8" fill="var(--bg)" stroke="#1db954" stroke-width="3.5"/><text class="tg-svg-label" x="180" y="512" text-anchor="middle">MP3</text><circle cx="300" cy="482" r="8" fill="var(--bg)" stroke="#c9ced6" stroke-width="3.5"/><text class="tg-svg-label" x="300" y="512" text-anchor="middle">Folders</text>
+<rect x="88" y="223" width="184" height="94" rx="20" fill="var(--panel2)" stroke="var(--acc)" stroke-width="2"/>
+<text class="tg-svg-hub" x="180" y="266" text-anchor="middle">Tuneget+</text>
+<text class="tg-svg-sub" x="180" y="290" text-anchor="middle">preview · quality · queue</text>
+</svg>
+    </div>
+    <div class="tg-stats">
+      <div class="tg-stat tg-reveal"><span class="tg-num" data-target="4" data-suffix="K">4K</span><span class="tg-stat-label">max video quality</span></div>
+      <div class="tg-stat tg-reveal"><span class="tg-num" data-target="320" data-suffix=" kbps">320 kbps</span><span class="tg-stat-label">max audio bitrate</span></div>
+      <div class="tg-stat tg-reveal"><span class="tg-num" data-target="6">6</span><span class="tg-stat-label">premium themes</span></div>
+      <div class="tg-stat tg-reveal"><span class="tg-num" data-target="12" data-prefix="~" data-suffix=" MB">~12 MB</span><span class="tg-stat-label">feather-light app</span></div>
+    </div>
+    <div class="tg-dl tg-reveal" aria-hidden="true">
+      <div class="tg-dl-head"><span class="tg-dl-title">Python course — playlist</span><span class="tg-dl-pct" id="tg-dl-pct">0%</span></div>
+      <div class="tg-dl-bar"><span id="tg-dl-fill"></span></div>
+      <div class="tg-dl-meta"><span id="tg-dl-speed">— MB/s</span><span id="tg-dl-eta">ETA —</span><span>2/6 done</span></div>
+    </div>
+  </section>
 
   <section id="features">
     <p class="kicker">Everything included</p>
@@ -196,6 +284,119 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
  if(hero)document.querySelectorAll('.reuse-playlist').forEach(function(img){img.src=hero.src;});
  var sp=document.getElementById('shot-spotify');
  if(sp)document.querySelectorAll('.reuse-spotify').forEach(function(img){img.src=sp.src;});})();
+</script>
+<script>
+/* tg-anim-v1 */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('tg-js');
+
+  /* Reveal with stagger: group siblings get incremental delay */
+  var revealEls = document.querySelectorAll('.tg-reveal, .card');
+  revealEls.forEach(function(el){ el.classList.add('tg-reveal'); });
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('tg-in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target, sibs = Array.prototype.filter.call(el.parentNode.children, function(c){ return c.classList && c.classList.contains('tg-reveal'); });
+        el.style.transitionDelay = (Math.max(0, sibs.indexOf(el)) % 4) * 80 + 'ms';
+        el.classList.add('tg-in');
+        io.unobserve(el);
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -4% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Animated counters (values already on the page) */
+  function runCounter(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+    if (reduced) { el.textContent = pre + target + suf; return; }
+    var t0 = null, dur = 1300;
+    function step(t){
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(target * eased) + suf;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = pre + target + suf;
+    }
+    requestAnimationFrame(step);
+  }
+  var nums = document.querySelectorAll('.tg-num');
+  if ('IntersectionObserver' in window && !reduced) {
+    var nio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { runCounter(e.target); nio.unobserve(e.target); } });
+    }, {threshold:.4});
+    nums.forEach(function(el){ nio.observe(el); });
+  } else { nums.forEach(runCounter); }
+
+  /* Moving marquee: duplicate content for a seamless loop */
+  var mq = document.querySelector('.marquee');
+  if (mq && !reduced) {
+    var inner = mq.innerHTML;
+    mq.innerHTML = '<span class="tg-marquee-track"><span>' + inner + ' <b>✦</b></span><span aria-hidden="true">' + inner + ' <b>✦</b></span></span>';
+    mq.classList.add('tg-marquee-live');
+  }
+
+  /* Card spotlight follows the mouse */
+  if (!reduced && window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointermove', function(ev){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+    /* Hero screenshot tilt */
+    var shot = document.querySelector('.hero .shot');
+    if (shot) {
+      shot.addEventListener('pointermove', function(ev){
+        var r = shot.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+        shot.style.setProperty('--ry', (x * 3.5) + 'deg');
+        shot.style.setProperty('--rx', (-y * 3) + 'deg');
+      });
+      shot.addEventListener('pointerleave', function(){
+        shot.style.setProperty('--rx', '0deg'); shot.style.setProperty('--ry', '0deg');
+      });
+    }
+  }
+
+  /* Download-progress mock */
+  var fill = document.getElementById('tg-dl-fill'), pct = document.getElementById('tg-dl-pct'),
+      speed = document.getElementById('tg-dl-speed'), eta = document.getElementById('tg-dl-eta');
+  if (fill && pct && speed && eta) {
+    if (reduced) {
+      fill.style.width = '72%'; pct.textContent = '72%';
+      speed.textContent = '18.4 MB/s'; eta.textContent = 'ETA 0:12';
+    } else {
+      var running = false, start = null, cycle = 10000;
+      function frame(t){
+        if (!running) return;
+        if (!start) start = t;
+        var p = ((t - start) % cycle) / cycle;           /* 0..1 loop */
+        var eased = p < .92 ? (p / .92) : 1;              /* hold at 100% briefly */
+        var percent = Math.round(eased * 100);
+        fill.style.width = percent + '%';
+        pct.textContent = percent + '%';
+        var mbps = 14 + Math.sin(t / 700) * 5 + Math.sin(t / 233) * 1.6;
+        speed.textContent = percent >= 100 ? 'Done' : mbps.toFixed(1) + ' MB/s';
+        var remain = Math.max(0, Math.round((1 - eased) * 42));
+        eta.textContent = percent >= 100 ? 'Saved to folder' : 'ETA 0:' + (remain < 10 ? '0' : '') + remain;
+        requestAnimationFrame(frame);
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting && !running) { running = true; start = null; requestAnimationFrame(frame); }
+            else if (!e.isIntersecting) { running = false; }
+          });
+        }, {threshold:.25}).observe(fill.closest('.tg-dl') || fill);
+      } else { running = true; requestAnimationFrame(frame); }
+    }
+  }
+})();
 </script>
 </body>
 </html>
